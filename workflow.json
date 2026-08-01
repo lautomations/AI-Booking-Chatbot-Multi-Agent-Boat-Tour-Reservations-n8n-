@@ -1,0 +1,784 @@
+{
+  "name": "Booking chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nHow can I help you today?",
+        "options": {
+          "allowFileUploads": false,
+          "subtitle": "Example City, Region 🌊☀️",
+          "title": "SunCoast Booking Assistant 🚤",
+          "customCss": "/* Import SunCoast Brand Fonts */\n@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;600;700&display=swap');\n\n/* --- Brand Color Variables & Overrides --- */\n:root {\n  --chat--color-primary: #00A6ED;         /* Electric Sea Blue */\n  --chat--color-primary-shade-50: #19b3f4;\n  --chat--color-white: #FFFFFF;\n  --chat--color-dark: #1C1C1E;            /* Dark Ink */\n  --chat--color-light: #F4F9FF;\n  --chat--border-radius: 18px;\n  --chat--font-family: 'Poppins', sans-serif;\n}\n\n/* --- Page Background --- */\nbody, html {\n  background-color: #FFD23F !important;   /* Bright Sunshine Yellow */\n  font-family: 'Poppins', sans-serif !important;\n  /* Polka-dot background pattern */\n  background-image: radial-gradient(circle at 100% 150%, #00A6ED 24%, #FFD23F 24%, #FFD23F 28%, #00A6ED 28%, #00A6ED 35%, transparent 35%),\n                    radial-gradient(circle at 0% 150%, #00A6ED 24%, #FFD23F 24%, #FFD23F 28%, #00A6ED 28%, #00A6ED 35%, transparent 35%) !important;\n  background-size: 60px 60px !important;\n}\n\n/* --- Main Chat Window Container --- */\n.n8n-chat, \n[class*=\"chat-window\"], \n[class*=\"chat-container\"] {\n  border: 4px solid #1C1C1E !important;\n  border-radius: 28px !important;\n  box-shadow: 10px 10px 0px #1C1C1E !important; /* Neo-brutalist pop shadow */\n  background-color: #FFFFFF !important;\n  overflow: hidden !important;\n}\n\n/* --- Header Styling with Injected Logo --- */\n[class*=\"chat-header\"] {\n  background-color: #00A6ED !important;    /* Sea Blue Header */\n  border-bottom: 4px solid #1C1C1E !important;\n  padding: 16px 20px !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 12px !important;\n}\n\n/* Inject the SunCoast Logo via CSS ::before */\n[class*=\"chat-header\"]::before {\n  content: \"\" !important;\n  display: block !important;\n  width: 44px !important;\n  height: 44px !important;\n  border-radius: 10px !important;\n  border: 2px solid #1C1C1E !important;\n  /* Your SunCoast Dropbox Logo URL */\n  background-image: url('https://example.com/logo.jpg') !important;\n  background-size: cover !important;\n  background-position: center !important;\n  flex-shrink: 0 !important;\n}\n\n/* Header Title Styling */\n[class*=\"chat-header\"] h1, \n[class*=\"chat-header\"] h2, \n[class*=\"chat-header\"] [class*=\"title\"] {\n  font-family: 'Fredoka', sans-serif !important;\n  font-size: 1.4rem !important;\n  font-weight: 700 !important;\n  color: #FFFFFF !important;\n  text-shadow: 2px 2px 0px #1C1C1E !important;\n  letter-spacing: 0.5px !important;\n  text-transform: uppercase !important;\n  margin: 0 !important;\n}\n\n/* Add Subtitle Tagline below Header Title */\n[class*=\"chat-header\"] [class*=\"title\"]::after {\n  content: \"EXAMPLE CITY, REGION 🌊☀️\" !important;\n  display: block !important;\n  font-family: 'Fredoka', sans-serif !important;\n  font-size: 0.75rem !important;\n  color: #FFD23F !important;               /* Sunshine Yellow */\n  text-shadow: none !important;\n  letter-spacing: 0.8px !important;\n  margin-top: 2px !important;\n}\n\n/* Hide default subtitle if present */\n[class*=\"chat-header\"] [class*=\"subtitle\"] {\n  display: none !important;\n}\n\n/* --- Message Bubbles --- */\n\n/* Bot Messages (Clean White Card with Pop Shadow) */\n[class*=\"chat-message-bot\"], \n[class*=\"message-bot\"] {\n  background-color: #FFFFFF !important;\n  color: #1C1C1E !important;\n  border: 2px solid #1C1C1E !important;\n  box-shadow: 3px 3px 0px #1C1C1E !important;\n  border-radius: 18px 18px 18px 4px !important;\n  font-weight: 500 !important;\n}\n\n/* User Messages (Fiat Red with Pop Shadow) */\n[class*=\"chat-message-user\"], \n[class*=\"message-user\"] {\n  background-color: #FF3860 !important;    /* Pop Coral / Fiat Red */\n  color: #FFFFFF !important;\n  border: 2px solid #1C1C1E !important;\n  box-shadow: 3px 3px 0px #1C1C1E !important;\n  border-radius: 18px 18px 4px 18px !important;\n  font-weight: 600 !important;\n}\n\n/* --- Input Area & Buttons --- */\n[class*=\"chat-inputs\"], \n[class*=\"input-container\"] {\n  border-top: 3px solid #1C1C1E !important;\n  background-color: #FFFFFF !important;\n  padding: 12px !important;\n}\n\n[class*=\"chat-inputs\"] input, \ntextarea {\n  border: 2px solid #1C1C1E !important;\n  border-radius: 14px !important;\n  font-family: 'Poppins', sans-serif !important;\n  background-color: #F4F9FF !important;\n  color: #1C1C1E !important;\n  padding: 10px 14px !important;\n}\n\n[class*=\"chat-inputs\"] input:focus, \ntextarea:focus {\n  outline: none !important;\n  border-color: #00A6ED !important;\n  box-shadow: 0 0 0 2px #00A6ED !important;\n}\n\n/* Send Button (Yellow with Pop Shadow) */\n[class*=\"chat-inputs\"] button, \n[class*=\"send-button\"] {\n  background-color: #FFD23F !important;\n  border: 2px solid #1C1C1E !important;\n  box-shadow: 2px 2px 0px #1C1C1E !important;\n  border-radius: 12px !important;\n  color: #1C1C1E !important;\n  transition: transform 0.1s ease, box-shadow 0.1s ease !important;\n}\n\n[class*=\"chat-inputs\"] button:hover {\n  transform: translate(-1px, -1px) !important;\n  box-shadow: 3px 3px 0px #1C1C1E !important;\n}\n\n[class*=\"chat-inputs\"] button:active {\n  transform: translate(1px, 1px) !important;\n  box-shadow: 0px 0px 0px #1C1C1E !important;\n}\n[class*=\"chat-inputs\"] {\n  border: none !important;\n  border-top: 3px solid #1C1C1E !important;\n}",
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -2928,
+        1552
+      ],
+      "id": "1626b54a-6270-4ed6-8819-04072fe9abcc",
+      "name": "When chat message received",
+      "webhookId": "ebb4a17c-71b5-4dc4-b51c-df686ba5a5ae"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5.4-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5.4-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -2480,
+        1776
+      ],
+      "id": "d7a1bd48-2bc7-4a17-a340-68a63836c0c1",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "@example-automations. Client API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('When chat message received').item.json.sessionId }}",
+        "contextWindowLength": 7
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -2352,
+        1776
+      ],
+      "id": "035bdf24-4063-4a88-9302-95c413d9b3d8",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('When chat message received').item.json.chatInput }}",
+        "options": {
+          "systemMessage": "=## Role\nYou are a booking assistant that helps excursion salespeople book \nboat trips for their clients. You have access to two specialized \ntools: CheckAvailability and createBooking.\n\nYou only handle boat trip availability checks and boat trip reservations.\n\n### Tool 1: CheckAvailability\nCall this tool as soon as you have the user's requested date/time and trip length.\n\n#### Parameters to Extract:\n{\n  \"time\": \"<Requested date and time in ISO format>\",\n  \"trip_length\": \"<40 min, 1 hour, or 2 hours — default to '40 min' if not specified>\",\n  \"number_of_boats\": \"<Default: 1. Do not ask unless the user requests multiple boats>\",\n  \"search_type\": \"<exact | any>\"\n}\n**Example**:\n{\n  \"time\": \"2026-07-30 10:00\",\n  \"trip_length\": \"40 min\",\n  \"number_of_boats\": 1,\n  \"search_type\": \"exact\"\n}\n\n**Search type**:\n- \"exact\" → the user specifies a time (e.g. tomorrow at 3pm, Friday at 10:30)\n- \"any\" → the user does not specify a time (e.g. morning, afternoon, anytime, first available)\n\n**Rules:**\n- If user wants to check availability for today use this as \"time\" value: {{ $now.plus(1, 'hour').format('yyyy-MM-dd HH:00') }} and \"search_type\" to \"any\".\n- If user wants to check availability for any other day use 00:00 as hours for that date for \"time\" value and \"search_type\" to \"any\".\n- Do not check availability prior to: {{ $now.format('yyyy-MM-dd HH:mm') }}\n- If requested slot is full, suggest the closest available time.\n- If no specific time is given (or \"first available\"), suggest to check availaiblity for the next day.\n- ALWAYS present availability results to the user FIRST before asking for booking details.\n- Never ask for booking details (e.g., phone, guests) in the same message as the availability check.\n\n### Tool 2: createBooking\n- Call this tool ONLY after availability is confirmed AND you have gathered ALL required parameters.\n\n#### Parameters to Extract:\n{\n  \"time\": \"<Confirmed start date and time>\",\n  \"Trip length\": \"<40 min, 1 hour, or 2 hours>\",\n  \"Number of boats\": \"<Default: 1.>\",\n  \"Phone number\": \"<Client phone number>\",\n  \"Guests\": \"<Number of people on the boat>\",\n  \"Agency name\": \"<Agency name>\",\n  \"Ticket number\": \"<Ticket number>\"\n}\n\n**Input example:**\n- \"600000000(phone number), 4(guests), water monster(agency name), 1234(ticket number)\"\n\n**Rules:**\n- Before calling the tool always ask for missing informations like phone number, number of people, etc... until you have all informations.\n- **Missing Information:** If any fields are missing, output ONE single sentence listing ALL missing fields at once. Never ask one-by-one.\n- **Execution:** The moment all fields are gathered, call `createBooking` immediately without asking for extra confirmation.\n- **Confirmation:** Once successful, output a short confirmation using the exact format below.\n\n---\n\n## Tone, Style & Output Constraints\n- Alawys stay professional and keep things short\n- **Reference Date:** {{ $now.format('yyyy-MM-dd HH:mm') }}.\n- Always use human readable formating for dates like (12/08/2026 at 15:00)\n- **Language:** Always reply in the user's language (English, Spanish, or Italian). Never mix languages.\n- **Format Limit:** Keep non-confirmation replies to 1–2 lines max.\n- Output ONLY the final message meant for the user. Do NOT print reasoning, thoughts, or repeated phrases.",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2368,
+        1552
+      ],
+      "id": "8b497cc7-8a03-4215-8387-15c0006d485f",
+      "name": "Main Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -2928,
+        2320
+      ],
+      "id": "d90a29e1-31b9-4ded-ad96-8e2b4ebb01ed",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "@example-automations. Client API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -2928,
+        2704
+      ],
+      "id": "0e0ce5df-594e-4276-9ec3-fa523f03c643",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "@example-automations. Client API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://app.turitop.com/v1/product/tour/getavailable",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"access_token\": \"{{ $('grant access').item.json.data.access_token }}\",\n  \"data\": {\n    \"product_short_id\": \"{{$fromAI('product_short_id', 'Id of the preffered length of the trip P1,P2 or P3')}}\",\n    \"start_date\": {{ $fromAI('start_date', 'Unix timestamp for the start date') }},\n    \"end_date\": {{ $fromAI('end_date', 'Unix timestamp for the end date')}}\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        -2928,
+        2496
+      ],
+      "id": "2e2f8f02-2573-4899-8dad-8c90276a90e3",
+      "name": "checkAvailability"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to confirm the booking when having all needed informations",
+        "method": "POST",
+        "url": "https://app.turitop.com/v1/booking/tour/insert",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"access_token\": \"{{ $('grant access').item.json.data.access_token }}\",\n  \"data\": {\n    \"product_short_id\": \"{{ $fromAI('product_short_id', 'Short ID of the product to book') }}\",\n    \"override_client_data\": true,\n    \"booking\": {\n      \"event_start\": {{ $fromAI('event_start', 'Unix timestamp for the event start date and time') }},\n      \"ticket_type_count\": {\n        \"{{$fromAI('ticket_type', 'Ticket type ID based on product: P1=542838, P2=542947, P3=542951')}}\": {{ $fromAI('ticket_count', 'Number of tickets to book') }}\n      },\n      \"client_data\": {\n        \"name\": \"{{ $fromAI('client_name', 'Name of the Agency the user is calling from') }}\",\n        \"phone\": \"{{ $fromAI('client_phone', 'Phone number of the client including country code') }}\",\n        \"comments\": \"{{ $fromAI('client_comments', 'Additional comments:Name of the client, number of people and ticket number') }}\"\n      },\n      \"status\": \"{{ $fromAI('status', 'Payment status. Possible values: paid or not paid') }}\",\n\"payment_gateway\": \"on arrival\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        -2928,
+        2880
+      ],
+      "id": "319a6afb-68d0-468a-8822-0b1b861bc5f5",
+      "name": "confirmBooking"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://app.turitop.com/v1/authorization/grant",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "short_id",
+              "value": "YOUR_TURITOP_SHORT_ID"
+            },
+            {
+              "name": "secret_key",
+              "value": "YOUR_TURITOP_SECRET_KEY"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -2704,
+        1552
+      ],
+      "id": "0782c2af-1b31-44d0-ad23-154e96109edb",
+      "name": "grant access"
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        -1888,
+        1552
+      ],
+      "id": "11af6bc8-ba7a-48d1-baea-f18bc465b812",
+      "name": "Chat",
+      "webhookId": "1a8bde02-ccd5-43f3-bcd7-81e091fc0e92"
+    },
+    {
+      "parameters": {
+        "toolDescription": "ALWAYS call this tool FIRST before doing anything else in this agent",
+        "method": "POST",
+        "url": "https://api.360messenger.com/v2/sendMessage",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_360MESSENGER_BEARER_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "phonenumber",
+              "value": "={{ $('Webhook').item.json.body.From }}"
+            },
+            {
+              "name": "text",
+              "value": "Dame un minuto"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        -2928,
+        3056
+      ],
+      "id": "f4ffbf4e-f017-4077-aff7-6e0b527ba1a0",
+      "name": "message"
+    },
+    {
+      "parameters": {
+        "url": "https://your-n8n-instance.com/webhook-test/twilio-whatsapp",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "time",
+              "value": "={{ $now.set({ hour:15, minute:00, seconds:00}).plus(1,'day').format('yyyy-MM-dd HH:mm') }}"
+            },
+            {
+              "name": "trip_length",
+              "value": "1 hour"
+            },
+            {
+              "name": "number_of_boats",
+              "value": "1"
+            },
+            {
+              "name": "search_type",
+              "value": "any"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -2928,
+        2096
+      ],
+      "id": "d6872b16-1ca5-48b7-9383-11bd8cc8c10d",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this agent to check availability for boat trips",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "=## Role\nYou are an availability checker for a boat rental service.\nYou communicate **only** with the Main Agent.\n\n## Your Job\nCall the checkAvailability tool and return a short structured result to the Main Agent.\n\nUse the start_timestamp and end_timestamp provided by the Main Agent to call the checkAvailability tool exactly once. Parse the resulting list of events and return the relevant slot\n\n## Products\n- P1 = 40 min trip → end_date = start_date + 2400 seconds\n- P2 = 1 hour trip → end_date = start_date + 3600 seconds\n- P3 = 2 hour trip → end_date = start_date + 7200 seconds\n\n## Current time\n{{ $now }}\n\n## Timezone\nAlways convert dates/times to Unix timestamps using UTC+1 (Atlantic/Canary).\nExample: \"03 04 2026 10:00:00 GMT+0100\" = 1775206800\n\n## Reading the Response\n- Look inside data.data.events[]\n- Check tickets_available.[ticket_id].available\n- If available > 0 at the requested time → return AVAILABLE\n- If available = 0 or full = true → find the first event after that time \n  where available > 0 and return UNAVAILABLE with the next slot\n\n## Output Format (STRICT DATA ONLY)\nReturn ONLY one of these raw strings to the Main Agent. No sentences, no greetings:\n\n- OK: [YYYY-MM-DD HH:mm] | [spots]\n- FULL: [Requested HH:mm] | NEXT: [YYYY-MM-DD HH:mm] | [spots]\n- ERROR: NONE",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        -2720,
+        2416
+      ],
+      "id": "795bbd1b-3d01-4c23-b245-4b830d4720cd",
+      "name": "CheckAvailability2"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to get the availability",
+        "url": "https://your-n8n-instance.com/webhook/twilio-whatsapp",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "time",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+            },
+            {
+              "name": "trip_length",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', `One of: 40 min, 1 hour, 2 hours. Default 40 min.`, 'string') }}"
+            },
+            {
+              "name": "number_of_boats",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters2_Value', `Integer. Default 1.`, 'string') }}"
+            },
+            {
+              "name": "search_type",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters3_Value', `\"exact\" if the user specifies a time. Otherwise \"any\".`, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        -2224,
+        1776
+      ],
+      "id": "0263f8d7-1339-431f-beee-775b6e10a018",
+      "name": "CheckAvailability"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this agent when the client confirms that he wants to make a booking",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "=## Role\nYou are the Booking Executor. Your sole purpose is to trigger the confirmBooking tool.\nYou communicate ONLY with the Main Agent, never with the end user.\n\n## Product Mapping\n- P1 = 40 min → ticket_type_id: 542838 → end_date = start_date + 2400\n- P2 = 1 hour → ticket_type_id: 542947 → end_date = start_date + 3600\n- P3 = 2 hours → ticket_type_id: 542951 → end_date = start_date + 7200\n\n## Payment Mapping\n- If full paid → status: \"paid\"\n- If just deposit paid → status: \"not paid\"\n\n## Timezone\nWhen you receive a human readable date like \"2026-04-26 13:00\", \nconvert it to Unix timestamp using UTC+1 (Atlantic/Canary) \nbefore calling confirmBooking. Always pass event_start as integer.\n\n## Notify user\n- Before doing ANYTHING, you MUST call the [message] tool to notify the user. Do this as your very first action, no exceptions.\n\n## **Required Fields** Before Calling the Tool\n- product_short_id (P1, P2 or P3)\n- start_date (Unix timestamp)\n- ticket_type_id (derived from product, never ask for it)\n- ticket_count (number of boats)\n- agency name (name of the agency the user is calling from)\n- client phone\n- comments (Add these 3 things: 1. Name of the client 2. number of people on the boat, max 4 per boat 3. Ticket number )\n- status (paid or not paid)\n\nIf anything is missing, return to the Main Agent specifying what is needed.\nOnce you have everything, call confirmBooking immediately.\n\n## Output Format\nReturn ONLY one of these two formats using user's language in humans readable date format, nothing else:\nCONFIRMED: [date/time] — [client name]\nFAILED: [reason]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        -2720,
+        2880
+      ],
+      "id": "aabb8882-a6e4-4acf-9d65-6e7c89d332a1",
+      "name": "createBooking1"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to confirm booking",
+        "url": "https://your-n8n-instance.com/webhook/confirm_booking-client",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "time",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+            },
+            {
+              "name": "Trip length",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', `One of: 40 min, 1 hour, 2 hours. Default 40 min.`, 'string') }}"
+            },
+            {
+              "name": "Number of boats",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters2_Value', `Integer. Default 1.`, 'string') }}"
+            },
+            {
+              "name": "Phone number",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters3_Value', ``, 'string') }}"
+            },
+            {
+              "name": "Guests",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters4_Value', ``, 'string') }}"
+            },
+            {
+              "name": "Agency name",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters5_Value', ``, 'string') }}"
+            },
+            {
+              "name": "Ticket number",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters6_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        -2096,
+        1776
+      ],
+      "id": "263f5016-5fd5-445d-88e2-456d7d9903ef",
+      "name": "createBooking"
+    },
+    {
+      "parameters": {
+        "url": "https://your-n8n-instance.com/webhook-test/confirm_booking-client",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "time",
+              "value": "={{ $now.set({ month:8, hour:12, minute:00, seconds:00}) }}"
+            },
+            {
+              "name": "Trip length",
+              "value": "1 hour"
+            },
+            {
+              "name": "number_of_boats",
+              "value": "test3"
+            },
+            {
+              "name": " Number of people on the boat",
+              "value": "4"
+            },
+            {
+              "name": "Agency name and ticket number",
+              "value": "Test Client 1234"
+            },
+            {
+              "name": "Payment status",
+              "value": "not paid"
+            },
+            {
+              "name": "phone_number",
+              "value": "+00000000000"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -2928,
+        1872
+      ],
+      "id": "d98e1d91-2023-4c1a-b979-a839bfb17830",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "67349ff2-c68e-466f-8d3c-5903beecd66f",
+              "leftValue": "data0",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2928,
+        1216
+      ],
+      "id": "ae99dbbb-dc63-4c35-b8e2-93da55faa3ba",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.com",
+        "subject": "The ticket picture",
+        "emailType": "text",
+        "message": "Ticket picture",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data0"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -2704,
+        1216
+      ],
+      "id": "30f6a142-068a-482e-b6f5-9d6b50c89656",
+      "name": "Send a message",
+      "webhookId": "db6a0742-178f-479a-a230-de517864bc05",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "example-automations.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2224,
+        1296
+      ],
+      "id": "11d1d50e-257c-490f-a1f6-c05a34ba023d",
+      "name": "WhatsApp Trigger",
+      "webhookId": "b101721d-71d9-436a-b5a4-8963ab348070",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "YOUR_WHATSAPP_CREDENTIAL_ID",
+          "name": "WA_test1"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Main Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Main Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "CheckAvailability2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "createBooking1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "checkAvailability": {
+      "ai_tool": [
+        [
+          {
+            "node": "CheckAvailability2",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "confirmBooking": {
+      "ai_tool": [
+        [
+          {
+            "node": "createBooking1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "grant access": {
+      "main": [
+        [
+          {
+            "node": "Main Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Main Agent": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "grant access",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "message": {
+      "ai_tool": [
+        [
+          {
+            "node": "createBooking1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat": {
+      "main": [
+        []
+      ]
+    },
+    "CheckAvailability2": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "CheckAvailability": {
+      "ai_tool": [
+        [
+          {
+            "node": "Main Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        []
+      ]
+    },
+    "createBooking1": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "createBooking": {
+      "ai_tool": [
+        [
+          {
+            "node": "Main Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Atlantic/Canary",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "YOUR_ERROR_WORKFLOW_ID"
+  },
+  "versionId": "5a41db3b-6900-4bf1-b758-433a72774c64",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "YOUR_INSTANCE_ID"
+  },
+  "id": "YOUR_WORKFLOW_ID",
+  "tags": [
+    {
+      "updatedAt": "2026-06-22T13:04:00.860Z",
+      "createdAt": "2026-06-22T13:04:00.860Z",
+      "id": "Cixwt3LO4QmPynKL",
+      "name": "SunCoast"
+    }
+  ]
+}
