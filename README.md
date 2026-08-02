@@ -27,6 +27,13 @@ Built a multi-agent AI system in n8n (using LangChain nodes) that:
 - Consistent, rule-governed behavior (business logic lives in the prompt, not left to LLM improvisation)
 - Modular multi-agent design makes it straightforward to add new capabilities (e.g. cancellations, modifications) as separate sub-agents
 
+- ## Architecture: Two-Part System
+This project has two workflow files that work together:
+- **`workflow.json`** — the AI orchestrator: the LangChain-based agent(s) that manage conversation, decide when to check availability vs. book, and extract structured data from natural language
+- **`tools-workflow.json`** — the tool implementations the agent actually calls: webhook endpoints for checking real-time availability (with fallback logic to search the next available day if the requested slot is full), creating confirmed bookings via the TuriTop API, and syncing confirmed bookings to Google Calendar
+
+This separation mirrors how production AI agent systems are typically built — the LLM reasons and orchestrates, while narrowly-scoped, deterministic tools handle the actual API calls and business logic.
+
 ## Tech Stack
 `n8n` · `LangChain (n8n nodes)` · `OpenAI GPT` · `Multi-agent orchestration` · `REST API integration` · `Session memory` · `Embedded chat widget`
 
